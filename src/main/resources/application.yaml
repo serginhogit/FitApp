@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: FitApp
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_NOMBRE}
+    password: ${DB_CONTRASENHA}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA}
+        format_sql: true
+
+server:
+  port: ${PUERTO}
