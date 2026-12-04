@@ -1,0 +1,332 @@
+:root {
+    --amarillo: #facc15;
+    --amarillo-hover: #fde047;
+    --amarillo-suave: rgba(250, 204, 21, 0.14);
+    --amarillo-borde: rgba(250, 204, 21, 0.35);
+    --fondo-pagina: #111110;
+    --fondo-tarjeta: #1c1b18;
+    --fondo-input: #12110f;
+    --borde-tarjeta: #2e2c26;
+    --texto-principal: #fafaf9;
+    --texto-secundario: #a8a29e;
+    --texto-sobre-amarillo: #141310;
+    --error-fondo: rgba(244, 63, 94, 0.12);
+    --error-borde: rgba(244, 63, 94, 0.4);
+    --error-texto: #fda4af;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #262315 0%, var(--fondo-pagina) 55%);
+    color: var(--texto-principal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    line-height: 1.5;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 430px;
+}
+
+.contenedor-ancho {
+    max-width: 520px;
+}
+
+.cabecera {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.logo-icono {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 0.9rem;
+    border-radius: 16px;
+    background-color: var(--amarillo-suave);
+    border: 1px solid var(--amarillo-borde);
+    color: var(--amarillo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icono svg {
+    width: 26px;
+    height: 26px;
+}
+
+.cabecera h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.subtitulo {
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+    margin-top: 0.25rem;
+}
+
+/* Tarjeta principal */
+.tarjeta {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde-tarjeta);
+    border-top: 3px solid var(--amarillo);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.alerta {
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid transparent;
+}
+
+.alerta.error {
+    background-color: var(--error-fondo);
+    border-color: var(--error-borde);
+    color: var(--error-texto);
+}
+
+.alerta.ok {
+    background-color: var(--amarillo-suave);
+    border-color: var(--amarillo-borde);
+    color: var(--amarillo);
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #e7e5e4;
+}
+
+.requerido {
+    color: var(--amarillo);
+}
+
+.opcional {
+    color: var(--texto-secundario);
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--fondo-input);
+    border: 1px solid var(--borde-tarjeta);
+    border-radius: 11px;
+    color: var(--texto-principal);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #57534e;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--amarillo);
+    box-shadow: 0 0 0 3px var(--amarillo-suave);
+}
+
+.grid-dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+}
+
+.grid-tres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.btn-primario {
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.78rem 1rem;
+    background-color: var(--amarillo);
+    color: var(--texto-sobre-amarillo);
+    border: none;
+    border-radius: 11px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primario:hover:not(:disabled) {
+    background-color: var(--amarillo-hover);
+}
+
+.btn-primario:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+.btn-primario:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secundario {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    background-color: transparent;
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-tarjeta);
+    border-radius: 11px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.btn-secundario:hover {
+    border-color: var(--amarillo);
+    color: var(--amarillo);
+    background-color: var(--amarillo-suave);
+}
+
+.pie-tarjeta {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borde-tarjeta);
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+}
+
+.enlace {
+    color: var(--amarillo);
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 0.3rem;
+}
+
+.enlace:hover {
+    color: var(--amarillo-hover);
+    text-decoration: underline;
+}
+
+.panel-sesion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.sesion-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--borde-tarjeta);
+}
+
+.etiqueta-estado {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--amarillo);
+}
+
+.sesion-cabecera h2 {
+    font-size: 1.15rem;
+    margin-top: 0.15rem;
+}
+
+.texto-secundario {
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--amarillo);
+    color: var(--texto-sobre-amarillo);
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.grid-metricas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.dato-caja,
+.caja-uuid {
+    background-color: var(--fondo-input);
+    border: 1px solid var(--borde-tarjeta);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+}
+
+.dato-titulo {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    margin-bottom: 0.15rem;
+}
+
+.dato-valor {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.dato-valor.destacado {
+    color: var(--amarillo);
+}
+
+.caja-uuid code {
+    font-size: 0.78rem;
+    color: #d6d3d1;
+    word-break: break-all;
+}
+
+@media (max-width: 480px) {
+    .tarjeta {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .grid-dos,
+    .grid-tres {
+        grid-template-columns: 1fr;
+    }
+}
