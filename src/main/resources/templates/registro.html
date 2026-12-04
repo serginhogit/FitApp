@@ -3,114 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitApp — Crear Cuenta</title>
-    <link rel="stylesheet" href="css/registro.css">
-    <script src="js/registro.js" defer></script>
+    <title>FitApp — Registro</title>
+    <link rel="stylesheet" href="/css/registro.css">
+    <script src="/js/registro.js" defer></script>
 </head>
 <body>
-<main class="contenedor contenedor-ancho">
-    <header class="cabecera">
-        <div class="logo-icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
-            </svg>
+<main class="caja">
+    <h1>Crear cuenta</h1>
+    <p class="subtitulo">Introduce tus datos para empezar en FitApp</p>
+    <div id="alerta" class="alerta oculto"></div>
+    <form id="formRegistro">
+        <label for="correo">Correo electrónico *</label>
+        <input type="email" id="correo" required placeholder="prade@fitapp.com">
+        <label for="nombre">Nombre *</label>
+        <input type="text" id="nombre" required placeholder="Carlos">
+        <div class="fila">
+            <div>
+                <label for="apellido1">Primer apellido *</label>
+                <input type="text" id="apellido1" required placeholder="Prade">
+            </div>
+            <div>
+                <label for="apellido2">Segundo apellido</label>
+                <input type="text" id="apellido2" placeholder="López (opcional)">
+            </div>
         </div>
-        <h1>Crear cuenta en FitApp</h1>
-        <p class="subtitulo">Completa tus datos físicos para calcular tus objetivos</p>
-    </header>
-    <section class="tarjeta">
-        <div id="alerta" class="alerta oculto" role="alert"></div>
-        <form id="formRegistro" class="formulario">
-            <div class="campo">
-                <label for="correo">Correo electrónico <span class="requerido">*</span></label>
-                <input
-                        type="email"
-                        id="correo"
-                        name="correo"
-                        required
-                        placeholder="prade@fitapp.com"
-                >
+        <div class="fila-tres">
+            <div>
+                <label for="edad">Edad *</label>
+                <input type="number" id="edad" required min="1" placeholder="28">
             </div>
-            <div class="campo">
-                <label for="nombre">Nombre <span class="requerido">*</span></label>
-                <input
-                        type="text"
-                        id="nombre"
-                        name="nombre"
-                        required
-                        placeholder="Carlos"
-                >
+            <div>
+                <label for="peso">Peso (kg) *</label>
+                <input type="number" id="peso" required step="0.1" min="1" placeholder="75.5">
             </div>
-            <div class="grid-dos">
-                <div class="campo">
-                    <label for="apellido1">Primer apellido <span class="requerido">*</span></label>
-                    <input
-                            type="text"
-                            id="apellido1"
-                            name="apellido1"
-                            required
-                            placeholder="Prade"
-                    >
-                </div>
-                <div class="campo">
-                    <label for="apellido2">Segundo apellido <span class="opcional">(opcional)</span></label>
-                    <input
-                            type="text"
-                            id="apellido2"
-                            name="apellido2"
-                            placeholder="López"
-                    >
-                </div>
+            <div>
+                <label for="altura">Altura (m) *</label>
+                <input type="number" id="altura" required step="0.01" min="0.5" placeholder="1.78">
             </div>
-            <div class="grid-tres">
-                <div class="campo">
-                    <label for="edad">Edad <span class="requerido">*</span></label>
-                    <input
-                            type="number"
-                            id="edad"
-                            name="edad"
-                            required
-                            min="12"
-                            max="120"
-                            placeholder="28"
-                    >
-                </div>
-                <div class="campo">
-                    <label for="peso">Peso (kg) <span class="requerido">*</span></label>
-                    <input
-                            type="number"
-                            id="peso"
-                            name="peso"
-                            required
-                            step="0.1"
-                            min="25"
-                            max="350"
-                            placeholder="75.5"
-                    >
-                </div>
-                <div class="campo">
-                    <label for="altura">Altura (m) <span class="requerido">*</span></label>
-                    <input
-                            type="number"
-                            id="altura"
-                            name="altura"
-                            required
-                            step="0.01"
-                            min="1.00"
-                            max="2.50"
-                            placeholder="1.78">
-                </div>
-            </div>
-            <button type="submit" id="btnSubmit" class="btn-primario">
-                Crear cuenta
-            </button>
-        </form>
-        <footer class="pie-tarjeta">
-            <span>¿Ya tienes una cuenta?</span>
-            <a href="sesion" class="enlace">Inicia sesión</a>
-        </footer>
-    </section>
+        </div>
+        <button type="submit" class="btn-amarillo">Registrarse</button>
+    </form>
+    <p class="pie">
+        ¿Ya tienes cuenta? <a href="/sesion">Inicia sesión</a>
+    </p>
 </main>
 </body>
 </html>
