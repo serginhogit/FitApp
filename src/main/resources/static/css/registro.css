@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #141414;
+    color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.contenedor-ancho {
+    width: 100%;
+    max-width: 500px;
+}
+
+.cabecera {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-icono {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+    background-color: #facc15;
+    color: #141414;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-icono svg {
+    width: 24px;
+    height: 24px;
+}
+
+.subtitulo {
+    color: #a3a3a3;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.tarjeta {
+    background-color: #1f1f1f;
+    border: 1px solid #333333;
+    border-top: 4px solid #facc15;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.alerta {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.alerta.error {
+    background-color: #451a1a;
+    color: #fca5a5;
+    border: 1px solid #991b1b;
+}
+
+.alerta.ok {
+    background-color: #3f3512;
+    color: #fde047;
+    border: 1px solid #ca8a04;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.requerido {
+    color: #facc15;
+}
+
+.opcional {
+    color: #a3a3a3;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #404040;
+    background-color: #141414;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #facc15;
+}
+
+.grid-dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.grid-tres {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-primario {
+    padding: 12px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    background-color: #facc15;
+    color: #141414;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn-primario:hover {
+    background-color: #eab308;
+}
+
+.pie-tarjeta {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #333333;
+    text-align: center;
+    font-size: 14px;
+    color: #a3a3a3;
+}
+
+.enlace {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.enlace:hover {
+    text-decoration: underline;
+}
