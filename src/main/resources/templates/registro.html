@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitApp — Crear Cuenta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 selection:bg-emerald-500 selection:text-slate-950">
+
+<div class="w-full max-w-lg my-6">
+    <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+            </svg>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-white">Crear cuenta en FitApp</h1>
+        <p class="text-sm text-slate-400 mt-1">Completa tus datos físicos para calcular tus objetivos</p>
+    </div>
+
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl backdrop-blur">
+        <div id="alerta" class="hidden mb-5 p-3.5 rounded-xl text-sm border"></div>
+        <form id="formRegistro" class="space-y-4">
+            <div>
+                <label for="correo" class="block text-sm font-medium text-slate-300 mb-1">
+                    Correo electrónico <span class="text-emerald-400">*</span>
+                </label>
+                <input
+                        type="email"
+                        id="correo"
+                        required
+                        placeholder="prade@fitapp.com"
+                        class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                >
+            </div>
+            <div>
+                <label for="nombre" class="block text-sm font-medium text-slate-300 mb-1">
+                    Nombre <span class="text-emerald-400">*</span>
+                </label>
+                <input
+                        type="text"
+                        id="nombre"
+                        required
+                        placeholder="Carlos"
+                        class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                >
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="apellido1" class="block text-sm font-medium text-slate-300 mb-1">
+                        Primer apellido <span class="text-emerald-400">*</span>
+                    </label>
+                    <input
+                            type="text"
+                            id="apellido1"
+                            required
+                            placeholder="Prade"
+                            class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                    >
+                </div>
+                <div>
+                    <label for="apellido2" class="block text-sm font-medium text-slate-300 mb-1">
+                        Segundo apellido <span class="text-slate-500 text-xs">(opcional)</span>
+                    </label>
+                    <input
+                            type="text"
+                            id="apellido2"
+                            placeholder="López"
+                            class="w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                    >
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-1">
+                <div>
+                    <label for="edad" class="block text-sm font-medium text-slate-300 mb-1">
+                        Edad <span class="text-emerald-400">*</span>
+                    </label>
+                    <input
+                            type="number"
+                            id="edad"
+                            required
+                            min="12"
+                            max="120"
+                            placeholder="28"
+                            class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                    >
+                </div>
+                <div>
+                    <label for="peso" class="block text-sm font-medium text-slate-300 mb-1">
+                        Peso (kg) <span class="text-emerald-400">*</span>
+                    </label>
+                    <input
+                            type="number"
+                            id="peso"
+                            required
+                            step="0.1"
+                            min="25"
+                            max="350"
+                            placeholder="75.5"
+                            class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                    >
+                </div>
+                <div>
+                    <label for="altura" class="block text-sm font-medium text-slate-300 mb-1">
+                        Altura (m) <span class="text-emerald-400">*</span>
+                    </label>
+                    <input
+                            type="number"
+                            id="altura"
+                            required
+                            step="0.01"
+                            min="1.00"
+                            max="2.50"
+                            placeholder="1.78"
+                            class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                    >
+                </div>
+            </div>
+
+            <button
+                    type="submit"
+                    id="btnSubmit"
+                    class="w-full mt-2 py-2.5 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+                <span>Crear cuenta</span>
+            </button>
+        </form>
+
+        <!-- Enlace a Login -->
+        <div class="mt-6 pt-5 border-t border-slate-800/80 text-center text-sm text-slate-400">
+            ¿Ya tienes una cuenta?
+            <a href="login.html" class="text-emerald-400 hover:text-emerald-300 font-medium ml-1 transition">
+                Inicia sesión
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_URL = 'http://localhost:8080/api/v1/usuarios';
+    const STORAGE_KEY = 'fitapp_usuario';
+
+    const formRegistro = document.getElementById('formRegistro');
+    const alerta = document.getElementById('alerta');
+    const btnSubmit = document.getElementById('btnSubmit');
+    function mostrarAlerta(mensaje, tipo = 'error') {
+        alerta.textContent = mensaje;
+        alerta.className = 'mb-5 p-3.5 rounded-xl text-sm border ' + (
+            tipo === 'error'
+                ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+        );
+        alerta.classList.remove('hidden');
+    }
+
+    formRegistro.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alerta.classList.add('hidden');
+        const apellido2Raw = document.getElementById('apellido2').value.trim();
+        const payload = {
+            correo: document.getElementById('correo').value.trim(),
+            nombre: document.getElementById('nombre').value.trim(),
+            apellido1: document.getElementById('apellido1').value.trim(),
+            apellido2: apellido2Raw.length > 0 ? apellido2Raw : null,
+            edad: parseInt(document.getElementById('edad').value, 10),
+            peso: parseFloat(document.getElementById('peso').value),
+            altura: parseFloat(document.getElementById('altura').value)
+        };
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<span>Registrando...</span>';
+        try {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                const errorData = await res.json().catch(() => null);
+                const detalle = errorData?.message || errorData?.error || `Error ${res.status}`;
+                throw new Error(detalle);
+            }
+            const usuarioCreado = await res.json();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(usuarioCreado));
+
+            mostrarAlerta('¡Cuenta creada correctamente! Redirigiendo a tu perfil...', 'ok');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1000);
+        } catch (err) {
+            mostrarAlerta(
+                err.message.includes('Failed to fetch')
+                    ? 'No se pudo conectar con http://localhost:8080. Comprueba que Spring Boot esté arrancado.'
+                    : `No se pudo completar el registro: ${err.message}`
+            );
+        } finally {
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = '<span>Crear cuenta</span>';
+        }
+    });
+</script>
+</body>
+</html>
