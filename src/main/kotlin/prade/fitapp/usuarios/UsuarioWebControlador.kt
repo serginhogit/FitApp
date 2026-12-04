@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.RequestMapping
 @Controller
 @RequestMapping("/")
 class UsuarioWebControlador {
+    @GetMapping
+    fun redireccionInicioSesion(): String = "redirect:/sesion"
+
     @GetMapping("/sesion")
     fun inicioSesion(): String = "sesion"
 
