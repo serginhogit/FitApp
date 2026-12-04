@@ -4,77 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FitApp — Iniciar Sesión</title>
-    <link rel="stylesheet" href="css/sesion.css">
-    <script src="js/sesion.js" defer></script>
+    <link rel="stylesheet" href="/css/sesion.css">
+    <script src="/js/sesion.js" defer></script>
 </head>
 <body>
-<main class="contenedor">
-    <header class="cabecera">
-        <div class="logo-icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-            </svg>
-        </div>
-        <h1>FitApp</h1>
-        <p class="subtitulo">Accede a tu perfil de entrenamiento y nutrición</p>
-    </header>
-    <section class="tarjeta">
-        <div id="alerta" class="alerta oculto" role="alert"></div>
-        <form id="formLogin" class="formulario">
-            <div class="campo">
-                <label for="identificador">Correo electrónico o ID de usuario</label>
-                <input
-                        type="text"
-                        id="identificador"
-                        name="identificador"
-                        required
-                        placeholder="prade@fitapp.com"
-                >
-            </div>
-            <button type="submit" id="btnSubmit" class="btn-primario">
-                Iniciar sesión
-            </button>
-        </form>
-        <div id="panelSesion" class="panel-sesion oculto">
-            <div class="sesion-cabecera">
-                <div>
-                    <span class="etiqueta-estado">Sesión activa</span>
-                    <h2 id="userNombre"></h2>
-                    <p id="userCorreo" class="texto-secundario"></p>
-                </div>
-                <div id="userIniciales" class="avatar"></div>
-            </div>
-            <div class="grid-metricas">
-                <div class="dato-caja">
-                    <span class="dato-titulo">Edad</span>
-                    <span id="userEdad" class="dato-valor"></span>
-                </div>
-                <div class="dato-caja">
-                    <span class="dato-titulo">Peso</span>
-                    <span id="userPeso" class="dato-valor"></span>
-                </div>
-                <div class="dato-caja">
-                    <span class="dato-titulo">Altura</span>
-                    <span id="userAltura" class="dato-valor"></span>
-                </div>
-                <div class="dato-caja">
-                    <span class="dato-titulo">IMC estimado</span>
-                    <span id="userImc" class="dato-valor destacado"></span>
-                </div>
-            </div>
-            <div class="caja-uuid">
-                <span class="dato-titulo">UUID de usuario</span>
-                <code id="userId"></code>
-            </div>
-            <button type="button" id="btnLogout" class="btn-secundario">
-                Cerrar sesión
-            </button>
-        </div>
-        <footer id="footerLogin" class="pie-tarjeta">
-            <span>¿Todavía no tienes cuenta?</span>
-            <a href="registro" class="enlace">Regístrate aquí</a>
-        </footer>
-    </section>
+<main class="caja">
+    <h1>FitApp</h1>
+    <p class="subtitulo">Inicia sesión con tu correo o ID</p>
+    <div id="alerta" class="alerta oculto"></div>
+    <form id="formLogin">
+        <label for="identificador">Correo electrónico o ID</label>
+        <input type="text" id="identificador" required placeholder="abc@ejemplo.com">
+        <button type="submit" class="btn-amarillo">Entrar</button>
+    </form>
+    <p id="footerLogin" class="pie">
+        ¿No tienes cuenta? <a href="/registro">Regístrate aquí</a>
+    </p>
 </main>
 </body>
 </html>
