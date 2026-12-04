@@ -6,7 +6,7 @@ spring:
 
   datasource:
     url: ${DB_URL}
-    username: ${DB_NOMBRE}
+    username: ${DB_USUARIO}
     password: ${DB_CONTRASENHA}
     driver-class-name: org.postgresql.Driver
 
@@ -16,8 +16,8 @@ spring:
     show-sql: true
     properties:
       hibernate:
-        default_schema: ${DB_SCHEMA}
-        format_sql: true
+        hbm2ddl:
+          create_namespaces: true
 
 server:
   port: ${PUERTO}
