@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:8080/api/v1/alimentos
+
+### 1. Crear alimento como Administrador (aprobado directamente)
+POST {{baseUrl}}?admin=true
+Content-Type: application/json
+
+{
+  "nombre": "Pechuga de pollo",
+  "calorias": 165,
+  "tipo": "Proteína"
+}
+
+> {%
+    client.global.set("alimentoAdminId", response.body.id);
+%}
+
+### 2. Crear alimento como Usuario (queda pendiente de aprobación)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "nombre": "Avena en copos",
+  "calorias": 389,
+  "tipo": "Cereal",
+  "usuarioId": null
+}
+
+> {%
+    client.global.set("alimentoPendienteId", response.body.id);
+%}
+
+### 3. Listar alimentos aprobados (catálogo principal)
+GET {{baseUrl}}
+
+### 4. Buscar alimentos aprobados por nombre
+GET {{baseUrl}}?buscar=pollo
+
+### 5. Listar alimentos pendientes de aprobación
+GET {{baseUrl}}/pendientes
+
+### 6. Obtener alimento por ID
+GET {{baseUrl}}/{{alimentoAdminId}}
+
+### 7. Aprobar alimento pendiente (cambia aprobado a true)
+PATCH {{baseUrl}}/{{alimentoPendienteId}}/aprobar
+
+### 8. Actualizar alimento
+PUT {{baseUrl}}/{{alimentoAdminId}}
+Content-Type: application/json
+
+{
+  "nombre": "Pechuga de pollo a la plancha",
+  "calorias": 170,
+  "tipo": "Proteína"
+}
+
+### 9. Eliminar alimento
+DELETE {{baseUrl}}/{{alimentoPendienteId}}
