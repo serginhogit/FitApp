@@ -2,14 +2,12 @@ spring:
   application:
     name: FitApp
   config:
-    import: optional:file:.env[.properties]
-
+    import: file:.env[.properties]
   datasource:
     url: ${DB_URL}
     username: ${DB_USUARIO}
     password: ${DB_CONTRASENHA}
     driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -18,6 +16,12 @@ spring:
       hibernate:
         hbm2ddl:
           create_namespaces: true
+  ai:
+    ollama:
+      chat:
+        model: ${IA_MODELO:qwen3.5:0.8b}
+      init:
+        pull-model-strategy: when_missing
 
 server:
-  port: ${PUERTO}
+  port: ${PUERTO:8080}
