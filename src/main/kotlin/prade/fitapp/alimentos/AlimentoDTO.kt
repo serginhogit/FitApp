@@ -1,34 +1,28 @@
 package prade.fitapp.alimentos
 
-import java.util.UUID
+import java.math.BigInteger
+import java.util.*
 
 data class AlimentoDTO(
-    val id: Long,
+    val id: BigInteger,
     val nombre: String,
-    val calorias: Int,
-    val tipo: String?,
-    val aprobado: Boolean,
+    val tipo: TipoAlimentos?,
+    val calorias100g: Float,
+    val proteinas100g: Float,
+    val carbohidratos100g: Float,
+    val grasas100g: Float,
+    val estado: EstadoAlimentos,
     val usuarioId: UUID?
-)
-
-data class CrearAlimentoRequest(
-    val nombre: String,
-    val calorias: Int,
-    val tipo: String? = null,
-    val usuarioId: UUID? = null
-)
-
-data class ActualizarAlimentoRequest(
-    val nombre: String,
-    val calorias: Int,
-    val tipo: String? = null
 )
 
 fun AlimentoEntidad.aAlimentoDTO() = AlimentoDTO(
     id = requireNotNull(id),
     nombre = nombre,
-    calorias = calorias,
     tipo = tipo,
-    aprobado = aprobado,
+    calorias100g = calorias100g,
+    proteinas100g = proteinas100g,
+    carbohidratos100g = carbohidratos100g,
+    grasas100g = grasas100g,
+    estado = estado,
     usuarioId = usuarioId
 )
