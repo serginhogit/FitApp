@@ -23,4 +23,5 @@ interface UsuarioRepositorio : JpaRepository<UsuarioEntidad, BigInteger> {
      * @return TRUE si el usuario existe, FALSE si no existe.
      */
     fun existsByCorreo(correo: String): Boolean
+    fun existsByUuid(uuid: UUID): Boolean
 }

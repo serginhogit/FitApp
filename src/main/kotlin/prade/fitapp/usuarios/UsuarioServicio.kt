@@ -21,9 +21,7 @@ class UsuarioServicio(
      * @see IUsuarioServicio.devolverUsuarios
      */
     @Transactional(readOnly = true)
-    override fun devolverUsuarios(): List<UsuarioDTO> {
-        return repositorio.findAll().map { it.aUsuarioDTO() }
-    }
+    override fun devolverUsuarios(): List<UsuarioDTO> = repositorio.findAll().map { it.aUsuarioDTO() }
 
     /**
      * Se realiza una transacción donde el repositorio devuelve el usuario buscado por su UUID.
@@ -33,9 +31,7 @@ class UsuarioServicio(
      * @see IUsuarioServicio.devolverUsuario
      */
     @Transactional(readOnly = true)
-    override fun devolverUsuario(uuid: UUID): UsuarioDTO? {
-        return repositorio.findByUuid(uuid)?.aUsuarioDTO()
-    }
+    override fun devolverUsuario(uuid: UUID): UsuarioDTO? = repositorio.findByUuid(uuid)?.aUsuarioDTO()
 
     /**
      * Se realiza una transacción donde el repositorio crea un usuario a traves de un request.
@@ -75,20 +71,8 @@ class UsuarioServicio(
     override fun actualizarUsuario(
         uuid: UUID, request: ActualizarUsuarioRequest
     ): UsuarioDTO {
-        var usuarioActualizado: UsuarioEntidad? = repositorio.findByUuid(uuid)
+        val usuarioActualizado: UsuarioEntidad? = repositorio.findByUuid(uuid)
         requireNotNull(usuarioActualizado) { "El usuario no existe" }
-        usuarioActualizado = UsuarioEntidad(
-            correo = request.correo.trim(),
-            nombre = request.nombre,
-            apellido1 = request.apellido1,
-            apellido2 = request.apellido2,
-            fechaNacimiento = request.fechaNacimiento,
-            altura = request.altura,
-            peso = request.peso,
-            sexo = request.sexo,
-            objetivo = request.objetivo,
-            rol = request.rol,
-        )
         return repositorio.save(usuarioActualizado).aUsuarioDTO()
     }
 

@@ -8,39 +8,40 @@ import java.util.*
 /**
  * Clase que maneja la tabla de alimentos.
  *
- * @see Entity
+ * @author Sergio Pradeda
  */
 @Entity
 @Table(name = "alimentos", schema = DBSchemas.FITAPP)
 class AlimentoEntidad(
     /**
-     * Identificador único y privado para enlazar joins
+     * Identificador único y privado para enlazar joins.
      */
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) var id: BigInteger? = null,
     /**
-     * Valor de nombre del alimento
+     * Valor de nombre del alimento.
      */
     @Column(nullable = false) var nombre: String,
     /**
-     * Valor enumerado del tipo de alimento
+     * Valor enumerado del tipo de alimento.
+     * Puede ser nulo.
      *
      * @see TipoAlimentos
      */
     @Enumerated(EnumType.STRING) var tipo: TipoAlimentos? = null,
     /**
-     * Valor de calorías en proporciones de 100 g
+     * Valor de calorías en proporciones de 100 g.
      */
     @Column(name = "calorías_100g", nullable = false) var calorias100g: Float,
     /**
-     * Valor de proteínas en proporciones de 100 g
+     * Valor de proteínas en proporciones de 100 g.
      */
     @Column(name = "proteínas_100g", nullable = false) var proteinas100g: Float,
     /**
-     * Valor de carbohidratos en proporciones de 100 g
+     * Valor de carbohidratos en proporciones de 100 g.
      */
     @Column(name = "carbohidratos_100g", nullable = false) var carbohidratos100g: Float,
     /**
-     * Valor de grasas en proporciones de 100 g
+     * Valor de grasas en proporciones de 100 g.
      */
     @Column(name = "grasas_100g", nullable = false) var grasas100g: Float,
     /**
@@ -59,10 +60,21 @@ class AlimentoEntidad(
 
 /**
  * Enumeración que clasifica los alimentos en diferentes tipos
+ *
+ * @sample TipoAlimentos.VERDURA
+ * @sample TipoAlimentos.CARNE
+ * @sample TipoAlimentos.PESCADO
+ * @sample TipoAlimentos.FRUTA
+ * @sample TipoAlimentos.LEGUMBRE
  */
 enum class TipoAlimentos { VERDURA, CARNE, PESCADO, FRUTA, LEGUMBRE }
 
 /**
- * Enumeración que clasifica los alimentos en diferentes estados con base a estar aprobados o no en la BBDD
+ * Enumeración que clasifica los alimentos en diferentes estados con base a
+ * estar aprobados o no en la base de datos.
+ *
+ * @sample EstadoAlimentos.APROBADO
+ * @sample EstadoAlimentos.PENDIENTE
+ * @sample EstadoAlimentos.RECHAZADO
  */
 enum class EstadoAlimentos { APROBADO, PENDIENTE, RECHAZADO }
