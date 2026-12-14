@@ -1,7 +1,6 @@
 package prade.fitapp.usuarios
 
 import org.springframework.data.jpa.repository.JpaRepository
-import java.math.BigInteger
 import java.util.*
 
 /**
@@ -9,7 +8,7 @@ import java.util.*
  *
  * @author Sergio Pradeda
  */
-interface UsuarioRepositorio : JpaRepository<UsuarioEntidad, BigInteger> {
+interface UsuarioRepositorio : JpaRepository<UsuarioEntidad, Long> {
     /**
      * Busca al usuario por el UUID.
      *

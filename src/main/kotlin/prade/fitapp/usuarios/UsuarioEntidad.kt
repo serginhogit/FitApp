@@ -1,9 +1,10 @@
 package prade.fitapp.usuarios
 
 import jakarta.persistence.*
+import org.hibernate.annotations.UuidGenerator
 import prade.fitapp.common.config.DBSchemas
-import java.math.BigInteger
 import java.sql.Timestamp
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.*
 
@@ -18,11 +19,11 @@ class UsuarioEntidad(
     /**
      * Identificador único y privado para enlazar joins.
      */
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) var id: BigInteger? = null,
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) var id: Long? = null,
     /**
      * Identificador único y público para consultas de api.
      */
-    @GeneratedValue(strategy = GenerationType.UUID) var uuid: UUID? = null,
+    @UuidGenerator @Column(nullable = false, unique = true) var uuid: UUID? = null,
     /**
      * Valor de fecha de registro del usuario.
      */
@@ -31,32 +32,32 @@ class UsuarioEntidad(
      * Valor de correo electrónico del usuario.
      * Es único en cada usuario.
      */
-    @Column(nullable = false, unique = true) var correo: String,
+    @Column(nullable = false, unique = true, columnDefinition = "text") var correo: String,
     /**
      * Valor de nombre del usuario.
      */
-    @Column(nullable = false) var nombre: String,
+    @Column(nullable = false, columnDefinition = "text") var nombre: String,
     /**
      * Valor del primer apellido del usuario.
      */
-    @Column(nullable = false) var apellido1: String,
+    @Column(nullable = false, columnDefinition = "text") var apellido1: String,
     /**
      * Valor del segundo apellido del usuario.
      * Puede ser nulo.
      */
-    var apellido2: String? = null,
+    @Column(columnDefinition = "text") var apellido2: String? = null,
     /**
      * Valor de fecha de nacimiento del usuario.
      */
-    @Column(name = "fecha_nacimiento", nullable = false) var fechaNacimiento: LocalDateTime,
+    @Column(name = "fecha_nacimiento", nullable = false) var fechaNacimiento: LocalDate,
     /**
      * Valor de altura del usuario.
      */
-    @Column(nullable = false) var altura: Float,
+    @Column(nullable = false) var altura: Short,
     /**
      * Valor de peso del usuario.
      */
-    @Column(nullable = false) var peso: Float,
+    @Column(nullable = false) var peso: Short,
     /**
      * Valor enumerado de sexo de usuario.
      *

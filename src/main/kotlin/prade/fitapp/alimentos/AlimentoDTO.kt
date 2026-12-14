@@ -1,10 +1,5 @@
 package prade.fitapp.alimentos
 
-import prade.fitapp.usuarios.ObjetivoUsuarios
-import prade.fitapp.usuarios.RolesUsuarios
-import prade.fitapp.usuarios.SexoUsuarios
-import java.math.BigInteger
-import java.time.LocalDateTime
 import java.util.*
 
 /**
@@ -13,34 +8,34 @@ import java.util.*
  * @author Sergio Pradeda
  */
 data class AlimentoDTO(
-    val id: BigInteger,
+    val id: Long,
     val nombre: String,
     val tipo: TipoAlimentos?,
-    val calorias100g: Float,
-    val proteinas100g: Float,
-    val carbohidratos100g: Float,
-    val grasas100g: Float,
+    val calorias100g: Short,
+    val proteinas100g: Short,
+    val carbohidratos100g: Short,
+    val grasas100g: Short,
     val estado: EstadoAlimentos,
-    val usuarioId: UUID?
 )
 
 data class CrearAlimentoRequest(
     val nombre: String,
     val tipo: TipoAlimentos?,
-    val calorias100g: Float,
-    val proteinas100g: Float,
-    val carbohidratos100g: Float,
-    val grasas100g: Float,
-    val usuarioId: UUID?
+    val calorias100g: Short,
+    val proteinas100g: Short,
+    val carbohidratos100g: Short,
+    val grasas100g: Short,
+    val usuarioUUID: UUID?
 )
 
 data class ActualizarAlimentoRequest(
     val nombre: String,
     val tipo: TipoAlimentos?,
-    val calorias100g: Float,
-    val proteinas100g: Float,
-    val carbohidratos100g: Float,
-    val grasas100g: Float,
+    val calorias100g: Short,
+    val proteinas100g: Short,
+    val carbohidratos100g: Short,
+    val grasas100g: Short,
+    val usuarioUUID: UUID?
 )
 
 /**
@@ -57,5 +52,4 @@ fun AlimentoEntidad.aAlimentoDTO() = AlimentoDTO(
     carbohidratos100g = carbohidratos100g,
     grasas100g = grasas100g,
     estado = estado,
-    usuarioId = usuarioId
 )

@@ -4,7 +4,6 @@ import jakarta.websocket.server.PathParam
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
-import java.math.BigInteger
 import java.util.*
 
 @RestController
@@ -13,14 +12,16 @@ class AlimentoControlador(
     private val servicio: IAlimentoServicio
 ) {
     @GetMapping
-    fun devolverAlimentos() = servicio.devolverAlimentos()
-
-    @GetMapping()
-    fun devolverAlimentosFiltrados(@PathParam("nombre") nombre: String, @PathParam("tipo") tipo: TipoAlimentos) =
-        servicio.devolverAlimentos(nombre, tipo)
+    fun devolverAlimentos(
+        @RequestParam(required = false) nombre: String, @RequestParam(required = false) tipo: String
+    ): List<AlimentoDTO> = if ((nombre.isBlank()).and(tipo.isBlank())
+            .and(TipoAlimentos.entries.any { it != TipoAlimentos.valueOf(tipo.uppercase()) })
+    ) servicio.devolverAlimentos() else servicio.devolverAlimentos(
+        nombre, TipoAlimentos.valueOf(tipo.uppercase())
+    )
 
     @GetMapping("/{id}")
-    fun devolverAlimento(@PathVariable id: BigInteger): ResponseEntity<AlimentoDTO> {
+    fun devolverAlimento(@PathVariable id: Long): ResponseEntity<AlimentoDTO> {
         val alimento = servicio.devolverAlimento(id)
         return if (alimento != null) ResponseEntity.ok(alimento) else ResponseEntity.notFound().build()
     }
@@ -38,9 +39,7 @@ class AlimentoControlador(
 
     @PutMapping("/{id}")
     fun actualizarAlimento(
-        @PathVariable id: BigInteger,
-        @PathParam("uuid") usuarioUUID: UUID,
-        @RequestBody request: ActualizarAlimentoRequest
+        @PathVariable id: Long, @PathParam("uuid") usuarioUUID: UUID, @RequestBody request: ActualizarAlimentoRequest
     ): ResponseEntity<AlimentoDTO> {
         val alimento = servicio.actualizarAlimento(id, request, usuarioUUID)
         return ResponseEntity.ok(alimento)
@@ -48,14 +47,14 @@ class AlimentoControlador(
 
     @PutMapping("/{id}/aprobar")
     fun aprobarAlimento(
-        @PathVariable id: BigInteger, @PathParam("uuid") usuarioUUID: UUID
+        @PathVariable id: Long, @PathParam("uuid") usuarioUUID: UUID
     ): ResponseEntity<AlimentoDTO> {
         val alimento = servicio.aprobarAlimento(id, usuarioUUID)
         return ResponseEntity.ok(alimento)
     }
 
     @DeleteMapping("/{id}")
-    fun eliminarAlimento(@PathVariable id: BigInteger, @PathParam("uuid") usuarioUUID: UUID): ResponseEntity<Void> {
+    fun eliminarAlimento(@PathVariable id: Long, @PathParam("uuid") usuarioUUID: UUID): ResponseEntity<Void> {
         servicio.eliminarAlimento(id, usuarioUUID)
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build()
     }

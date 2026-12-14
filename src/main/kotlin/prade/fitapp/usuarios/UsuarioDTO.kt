@@ -1,7 +1,7 @@
 package prade.fitapp.usuarios
 
-import java.math.BigInteger
 import java.sql.Timestamp
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.*
 
@@ -11,16 +11,15 @@ import java.util.*
  * @author Sergio Pradeda
  */
 data class UsuarioDTO(
-    val id: BigInteger,
     val uuid: UUID,
     val fechaRegistro: LocalDateTime,
     val correo: String,
     val nombre: String,
     val apellido1: String,
     val apellido2: String?,
-    val fechaNacimiento: LocalDateTime,
-    val altura: Float,
-    val peso: Float,
+    val fechaNacimiento: LocalDate,
+    val altura: Short,
+    val peso: Short,
     val sexo: SexoUsuarios,
     val objetivo: ObjetivoUsuarios,
     val rol: RolesUsuarios,
@@ -37,9 +36,9 @@ data class CrearUsuarioRequest(
     val nombre: String,
     val apellido1: String,
     val apellido2: String? = null,
-    val fechaNacimiento: LocalDateTime,
-    val altura: Float,
-    val peso: Float,
+    val fechaNacimiento: LocalDate,
+    val altura: Short,
+    val peso: Short,
     val sexo: SexoUsuarios,
     val objetivo: ObjetivoUsuarios,
     val rol: RolesUsuarios
@@ -51,16 +50,16 @@ data class CrearUsuarioRequest(
  * @see UsuarioDTO
  */
 data class ActualizarUsuarioRequest(
-    val correo: String,
-    val nombre: String,
-    val apellido1: String,
+    val correo: String? = null,
+    val nombre: String? = null,
+    val apellido1: String? = null,
     val apellido2: String? = null,
-    val fechaNacimiento: LocalDateTime,
-    val altura: Float,
-    val peso: Float,
-    val sexo: SexoUsuarios,
-    val objetivo: ObjetivoUsuarios,
-    val rol: RolesUsuarios
+    val fechaNacimiento: LocalDate? = null,
+    val altura: Short? = null,
+    val peso: Short? = null,
+    val sexo: SexoUsuarios? = null,
+    val objetivo: ObjetivoUsuarios? = null,
+    val rol: RolesUsuarios? = null
 )
 
 /**
@@ -69,7 +68,6 @@ data class ActualizarUsuarioRequest(
  * @return UsuarioDTO
  */
 fun UsuarioEntidad.aUsuarioDTO() = UsuarioDTO(
-    id = requireNotNull(id),
     uuid = requireNotNull(uuid),
     fechaRegistro = fechaRegistro,
     correo = correo,

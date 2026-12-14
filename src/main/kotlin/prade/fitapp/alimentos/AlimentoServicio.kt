@@ -4,7 +4,6 @@ import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import prade.fitapp.usuarios.RolesUsuarios
 import prade.fitapp.usuarios.UsuarioRepositorio
-import java.math.BigInteger
 import java.util.*
 
 /**
@@ -22,17 +21,16 @@ class AlimentoServicio(
     @Transactional(readOnly = true)
     override fun devolverAlimentos(
         nombre: String?, tipo: TipoAlimentos?
-    ): List<AlimentoDTO> =
-        repositorio.findFirstByNombreAndTipoWithinIgnoreCase(nombre = nombre, tipo = tipo).map { it.aAlimentoDTO() }
+    ): List<AlimentoDTO> = repositorio.findByNombreContainingIgnoreCaseAndTipo(nombre, tipo).map { it.aAlimentoDTO() }
 
     @Transactional(readOnly = true)
-    override fun devolverAlimento(id: BigInteger): AlimentoDTO? = repositorio.findById(id).orElse(null)?.aAlimentoDTO()
+    override fun devolverAlimento(id: Long): AlimentoDTO? = repositorio.findById(id).orElse(null)?.aAlimentoDTO()
 
     @Transactional(readOnly = true)
     override fun devolverAlimentosPendientes(): List<AlimentoDTO> =
-        repositorio.findByEstadoContainingIgnoreCase(EstadoAlimentos.PENDIENTE).map { it.aAlimentoDTO() }
+        repositorio.findByEstado(EstadoAlimentos.PENDIENTE).map { it.aAlimentoDTO() }
 
-    @Transactional()
+    @Transactional
     override fun crearAlimento(
         request: CrearAlimentoRequest, usuarioUUID: UUID
     ): AlimentoDTO {
@@ -53,7 +51,7 @@ class AlimentoServicio(
 
     @Transactional
     override fun actualizarAlimento(
-        idAlimento: BigInteger, request: ActualizarAlimentoRequest, usuarioUUID: UUID
+        idAlimento: Long, request: ActualizarAlimentoRequest, usuarioUUID: UUID
     ): AlimentoDTO {
         val alimento: AlimentoEntidad? = repositorio.findById(idAlimento).orElse(null)
         requireNotNull(alimento)
@@ -72,7 +70,7 @@ class AlimentoServicio(
 
     @Transactional
     override fun aprobarAlimento(
-        idAlimento: BigInteger, usuarioUUID: UUID
+        idAlimento: Long, usuarioUUID: UUID
     ): AlimentoDTO {
         val usuario = usuarioRepositorio.findByUuid(usuarioUUID)
         requireNotNull(usuario)
@@ -85,12 +83,12 @@ class AlimentoServicio(
     }
 
     @Transactional
-    override fun eliminarAlimento(idAlimento: BigInteger, usuarioUUID: UUID) {
+    override fun eliminarAlimento(idAlimento: Long, usuarioUUID: UUID) {
         val alimento = repositorio.findById(idAlimento).orElse(null)
         requireNotNull(alimento)
         val usuario = usuarioRepositorio.findByUuid(usuarioUUID)
         requireNotNull(usuario)
-        val valido = usuario.rol == RolesUsuarios.ADMIN || alimento.usuarioId == usuarioUUID
+        val valido = usuario.rol == RolesUsuarios.ADMIN || alimento.usuario?.uuid == usuarioUUID
         require(valido)
         repositorio.delete(alimento)
     }

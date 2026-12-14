@@ -1,4 +1,8 @@
 spring:
+  main:
+    banner-mode: off
+    web-application-type: servlet
+
   application:
     name: FitApp
   config:
@@ -18,6 +22,9 @@ spring:
       hibernate:
         hbm2ddl:
           create_namespaces: true
+  threads:
+    virtual:
+      enabled: true
 
 server:
-  port: ${PUERTO}
+  port: ${PUERTO:8080}

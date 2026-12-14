@@ -71,9 +71,18 @@ class UsuarioServicio(
     override fun actualizarUsuario(
         uuid: UUID, request: ActualizarUsuarioRequest
     ): UsuarioDTO {
-        val usuarioActualizado: UsuarioEntidad? = repositorio.findByUuid(uuid)
-        requireNotNull(usuarioActualizado) { "El usuario no existe" }
-        return repositorio.save(usuarioActualizado).aUsuarioDTO()
+        val usuario: UsuarioEntidad? = repositorio.findByUuid(uuid)
+        requireNotNull(usuario) { "El usuario no existe" }
+        if (request.nombre != null) usuario.nombre = request.nombre
+        if (request.correo != null) usuario.correo = request.correo
+        if (request.apellido1 != null) usuario.apellido1 = request.apellido1
+        if (request.apellido2 != null) usuario.apellido2 = request.apellido2
+        if (request.fechaNacimiento != null) usuario.fechaNacimiento = request.fechaNacimiento
+        if (request.peso != null) usuario.peso = request.peso
+        if (request.sexo != null) usuario.sexo = request.sexo
+        if (request.objetivo != null) usuario.objetivo = request.objetivo
+        if (request.rol != null) usuario.rol = request.rol
+        return repositorio.save(usuario).aUsuarioDTO()
     }
 
     /**

@@ -1,6 +1,5 @@
 package prade.fitapp.alimentos
 
-import java.math.BigInteger
 import java.util.*
 
 /**
@@ -29,10 +28,10 @@ interface IAlimentoServicio {
     /**
      * Devuelve un alimento buscándolo por su ID. Si no lo encuentra devuelve null.
      *
-     * @param uuid
+     * @param id
      * @return AlimentoDTO o Null
      */
-    fun devolverAlimento(id: BigInteger): AlimentoDTO?
+    fun devolverAlimento(id: Long): AlimentoDTO?
 
     /**
      * Devuelve una lista de alimentos los cuales aún no han sido aprobados por un
@@ -62,7 +61,7 @@ interface IAlimentoServicio {
      * @param usuarioUUID
      * @return AlimentoDTO
      */
-    fun actualizarAlimento(idAlimento: BigInteger, request: ActualizarAlimentoRequest, usuarioUUID: UUID): AlimentoDTO
+    fun actualizarAlimento(idAlimento: Long, request: ActualizarAlimentoRequest, usuarioUUID: UUID): AlimentoDTO
 
     /**
      * Aprueba el alimento. Requiere del ID del alimento y de un UUID de usuario para
@@ -72,15 +71,14 @@ interface IAlimentoServicio {
      * @param usuarioUUID
      * @return AlimentoDTO
      */
-    fun aprobarAlimento(idAlimento: BigInteger, usuarioUUID: UUID): AlimentoDTO
+    fun aprobarAlimento(idAlimento: Long, usuarioUUID: UUID): AlimentoDTO
 
     /**
      * Elimina el alimento. Requiere del ID del alimento y del UUID del usuario para que
      * ningún usuario sin permisos pueda borrar cualquier alimento.
      *
-     * @param uuid
-     * @param request
-     * @return UsuarioDTO
+     * @param idAlimento
+     * @param usuarioUUID
      */
-    fun eliminarAlimento(idAlimento: BigInteger, usuarioUUID: UUID)
+    fun eliminarAlimento(idAlimento: Long, usuarioUUID: UUID)
 }

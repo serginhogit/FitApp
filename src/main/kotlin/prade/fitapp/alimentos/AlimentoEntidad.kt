@@ -2,8 +2,7 @@ package prade.fitapp.alimentos
 
 import jakarta.persistence.*
 import prade.fitapp.common.config.DBSchemas
-import java.math.BigInteger
-import java.util.*
+import prade.fitapp.usuarios.UsuarioEntidad
 
 /**
  * Clase que maneja la tabla de alimentos.
@@ -16,34 +15,34 @@ class AlimentoEntidad(
     /**
      * Identificador único y privado para enlazar joins.
      */
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) var id: BigInteger? = null,
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) var id: Long? = null,
     /**
      * Valor de nombre del alimento.
      */
-    @Column(nullable = false) var nombre: String,
+    @Column(nullable = false, columnDefinition = "text") var nombre: String,
     /**
      * Valor enumerado del tipo de alimento.
      * Puede ser nulo.
      *
      * @see TipoAlimentos
      */
-    @Enumerated(EnumType.STRING) var tipo: TipoAlimentos? = null,
+    @Enumerated(EnumType.STRING) @Column(length = 30) var tipo: TipoAlimentos? = null,
     /**
      * Valor de calorías en proporciones de 100 g.
      */
-    @Column(name = "calorías_100g", nullable = false) var calorias100g: Float,
+    @Column(name = "calorias_100g", nullable = false) var calorias100g: Short,
     /**
      * Valor de proteínas en proporciones de 100 g.
      */
-    @Column(name = "proteínas_100g", nullable = false) var proteinas100g: Float,
+    @Column(name = "proteinas_100g", nullable = false) var proteinas100g: Short,
     /**
      * Valor de carbohidratos en proporciones de 100 g.
      */
-    @Column(name = "carbohidratos_100g", nullable = false) var carbohidratos100g: Float,
+    @Column(name = "carbohidratos_100g", nullable = false) var carbohidratos100g: Short,
     /**
      * Valor de grasas en proporciones de 100 g.
      */
-    @Column(name = "grasas_100g", nullable = false) var grasas100g: Float,
+    @Column(name = "grasas_100g", nullable = false) var grasas100g: Short,
     /**
      * Valor enumerado del estado del alimento
      *
@@ -55,7 +54,7 @@ class AlimentoEntidad(
      *
      * @see prade.fitapp.usuarios.UsuarioEntidad
      */
-    @Column(name = "usuario_id") var usuarioId: UUID? = null
+    @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "usuario_id") var usuario: UsuarioEntidad? = null
 )
 
 /**
