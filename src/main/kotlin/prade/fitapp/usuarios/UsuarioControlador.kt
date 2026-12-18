@@ -47,6 +47,6 @@ class UsuarioControlador(
     @DeleteMapping("/{uuid}")
     fun eliminarUsuario(@PathVariable uuid: UUID): ResponseEntity<Void> {
         servicio.eliminarUsuario(uuid)
-        return ResponseEntity.notFound().build()
+        return ResponseEntity.noContent().build()
     }
 }

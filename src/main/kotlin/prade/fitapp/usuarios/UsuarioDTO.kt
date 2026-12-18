@@ -1,6 +1,5 @@
 package prade.fitapp.usuarios
 
-import java.sql.Timestamp
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.*
@@ -18,12 +17,12 @@ data class UsuarioDTO(
     val apellido1: String,
     val apellido2: String?,
     val fechaNacimiento: LocalDate,
-    val altura: Short,
-    val peso: Short,
+    val altura: Int,
+    val peso: Int,
     val sexo: SexoUsuarios,
     val objetivo: ObjetivoUsuarios,
     val rol: RolesUsuarios,
-    val fechaBaja: Timestamp?
+    val fechaBaja: LocalDateTime?
 )
 
 /**
@@ -37,8 +36,8 @@ data class CrearUsuarioRequest(
     val apellido1: String,
     val apellido2: String? = null,
     val fechaNacimiento: LocalDate,
-    val altura: Short,
-    val peso: Short,
+    val altura: Int,
+    val peso: Int,
     val sexo: SexoUsuarios,
     val objetivo: ObjetivoUsuarios,
     val rol: RolesUsuarios
@@ -55,8 +54,8 @@ data class ActualizarUsuarioRequest(
     val apellido1: String? = null,
     val apellido2: String? = null,
     val fechaNacimiento: LocalDate? = null,
-    val altura: Short? = null,
-    val peso: Short? = null,
+    val altura: Int? = null,
+    val peso: Int? = null,
     val sexo: SexoUsuarios? = null,
     val objetivo: ObjetivoUsuarios? = null,
     val rol: RolesUsuarios? = null

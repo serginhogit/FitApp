@@ -30,25 +30,25 @@ class AlimentoEntidad(
     /**
      * Valor de calorías en proporciones de 100 g.
      */
-    @Column(name = "calorias_100g", nullable = false) var calorias100g: Short,
+    @Column(name = "calorias_100g", nullable = false) var calorias100g: Int,
     /**
      * Valor de proteínas en proporciones de 100 g.
      */
-    @Column(name = "proteinas_100g", nullable = false) var proteinas100g: Short,
+    @Column(name = "proteinas_100g", nullable = false) var proteinas100g: Int,
     /**
      * Valor de carbohidratos en proporciones de 100 g.
      */
-    @Column(name = "carbohidratos_100g", nullable = false) var carbohidratos100g: Short,
+    @Column(name = "carbohidratos_100g", nullable = false) var carbohidratos100g: Int,
     /**
      * Valor de grasas en proporciones de 100 g.
      */
-    @Column(name = "grasas_100g", nullable = false) var grasas100g: Short,
+    @Column(name = "grasas_100g", nullable = false) var grasas100g: Int,
     /**
      * Valor enumerado del estado del alimento
      *
      * @see EstadoAlimentos
      */
-    @Enumerated(EnumType.ORDINAL) @Column(nullable = false) var estado: EstadoAlimentos,
+    @Enumerated(EnumType.STRING) @Column(nullable = false) var estado: EstadoAlimentos,
     /**
      * Clave foránea que identifica a la clave id de usuario
      *

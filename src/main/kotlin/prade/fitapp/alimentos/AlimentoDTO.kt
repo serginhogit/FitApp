@@ -11,38 +11,33 @@ data class AlimentoDTO(
     val id: Long,
     val nombre: String,
     val tipo: TipoAlimentos?,
-    val calorias100g: Short,
-    val proteinas100g: Short,
-    val carbohidratos100g: Short,
-    val grasas100g: Short,
+    val calorias100g: Int,
+    val proteinas100g: Int,
+    val carbohidratos100g: Int,
+    val grasas100g: Int,
     val estado: EstadoAlimentos,
 )
 
 data class CrearAlimentoRequest(
     val nombre: String,
     val tipo: TipoAlimentos?,
-    val calorias100g: Short,
-    val proteinas100g: Short,
-    val carbohidratos100g: Short,
-    val grasas100g: Short,
+    val calorias100g: Int,
+    val proteinas100g: Int,
+    val carbohidratos100g: Int,
+    val grasas100g: Int,
     val usuarioUUID: UUID?
 )
 
 data class ActualizarAlimentoRequest(
     val nombre: String,
     val tipo: TipoAlimentos?,
-    val calorias100g: Short,
-    val proteinas100g: Short,
-    val carbohidratos100g: Short,
-    val grasas100g: Short,
+    val calorias100g: Int,
+    val proteinas100g: Int,
+    val carbohidratos100g: Int,
+    val grasas100g: Int,
     val usuarioUUID: UUID?
 )
 
-/**
- * Proceso que se encarga de convertir la entidad de usuario en dto.
- *
- * @return AlimentoDTO
- */
 fun AlimentoEntidad.aAlimentoDTO() = AlimentoDTO(
     id = requireNotNull(id),
     nombre = nombre,

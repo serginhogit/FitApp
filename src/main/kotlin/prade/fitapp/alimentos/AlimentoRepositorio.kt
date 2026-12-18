@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository
  * @author Sergio Pradeda
  */
 interface AlimentoRepositorio : JpaRepository<AlimentoEntidad, Long> {
-    fun findByNombreContainingIgnoreCaseAndTipo(nombre: String?, tipo: TipoAlimentos?): List<AlimentoEntidad>
     fun findByEstado(estado: EstadoAlimentos): List<AlimentoEntidad>
+    fun findByNombreContainingIgnoreCase(nombre: String): List<AlimentoEntidad>
+    fun findByTipo(tipo: TipoAlimentos): List<AlimentoEntidad>
+    fun findByNombreContainingIgnoreCaseAndTipo(nombre: String, tipo: TipoAlimentos): List<AlimentoEntidad>
 }

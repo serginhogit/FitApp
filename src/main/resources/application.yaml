@@ -22,6 +22,8 @@ spring:
       hibernate:
         hbm2ddl:
           create_namespaces: true
+    open-in-view: false
+
   threads:
     virtual:
       enabled: true

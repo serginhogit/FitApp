@@ -18,13 +18,25 @@ class AlimentoServicio(
     @Transactional(readOnly = true)
     override fun devolverAlimentos(): List<AlimentoDTO> = repositorio.findAll().map { it.aAlimentoDTO() }
 
-    @Transactional(readOnly = true)
-    override fun devolverAlimentos(
-        nombre: String?, tipo: TipoAlimentos?
-    ): List<AlimentoDTO> = repositorio.findByNombreContainingIgnoreCaseAndTipo(nombre, tipo).map { it.aAlimentoDTO() }
 
     @Transactional(readOnly = true)
-    override fun devolverAlimento(id: Long): AlimentoDTO? = repositorio.findById(id).orElse(null)?.aAlimentoDTO()
+    override fun devolverAlimentos(nombre: String?, tipo: TipoAlimentos?): List<AlimentoDTO> {
+        val nombreLimpio = nombre?.trim()?.takeIf { it.isNotEmpty() }
+        val resultados = when {
+            nombreLimpio != null && tipo != null -> repositorio.findByNombreContainingIgnoreCaseAndTipo(
+                nombreLimpio, tipo
+            )
+
+            nombreLimpio != null -> repositorio.findByNombreContainingIgnoreCase(nombreLimpio)
+            tipo != null -> repositorio.findByTipo(tipo)
+            else -> repositorio.findAll()
+        }
+        return resultados.map { it.aAlimentoDTO() }
+    }
+
+    override fun devolverAlimento(id: Long): AlimentoDTO? {
+        TODO("Not yet implemented")
+    }
 
     @Transactional(readOnly = true)
     override fun devolverAlimentosPendientes(): List<AlimentoDTO> =
@@ -34,9 +46,9 @@ class AlimentoServicio(
     override fun crearAlimento(
         request: CrearAlimentoRequest, usuarioUUID: UUID
     ): AlimentoDTO {
-        requireNotNull(usuarioRepositorio.existsByUuid(usuarioUUID))
-        val rolUsuario = usuarioRepositorio.findByUuid(usuarioUUID)?.rol
-        val estado = if (rolUsuario == RolesUsuarios.ADMIN) EstadoAlimentos.APROBADO else EstadoAlimentos.PENDIENTE
+        require(usuarioRepositorio.existsByUuid(usuarioUUID))
+        val usuario = usuarioRepositorio.findByUuid(usuarioUUID)
+        val estado = if (usuario?.rol == RolesUsuarios.ADMIN) EstadoAlimentos.APROBADO else EstadoAlimentos.PENDIENTE
         val alimento = AlimentoEntidad(
             nombre = request.nombre,
             tipo = request.tipo,
@@ -44,7 +56,8 @@ class AlimentoServicio(
             proteinas100g = request.proteinas100g,
             carbohidratos100g = request.carbohidratos100g,
             grasas100g = request.grasas100g,
-            estado = estado
+            estado = estado,
+            usuario = usuario
         )
         return repositorio.save(alimento).aAlimentoDTO()
     }
@@ -57,7 +70,7 @@ class AlimentoServicio(
         requireNotNull(alimento)
         val usuario = usuarioRepositorio.findByUuid(usuarioUUID)
         requireNotNull(usuario)
-        val valido = usuario.rol == RolesUsuarios.ADMIN || usuario.uuid == usuarioUUID
+        val valido = usuario.rol == RolesUsuarios.ADMIN || alimento.usuario?.uuid == usuarioUUID
         require(valido)
         alimento.nombre = request.nombre
         alimento.tipo = request.tipo

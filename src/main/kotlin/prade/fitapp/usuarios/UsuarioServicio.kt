@@ -42,10 +42,11 @@ class UsuarioServicio(
      */
     @Transactional
     override fun crearUsuario(request: CrearUsuarioRequest): UsuarioDTO {
-        require(!repositorio.existsByCorreo(request.correo)) { "Ya existe un usuario con ese correo" }
+        val correo = request.correo.trim().lowercase()
+        require(!repositorio.existsByCorreo(correo)) { "Ya existe un usuario con ese correo" }
         val usuario = UsuarioEntidad(
             nombre = request.nombre,
-            correo = request.correo.trim(),
+            correo = correo,
             apellido1 = request.apellido1,
             apellido2 = request.apellido2,
             fechaNacimiento = request.fechaNacimiento,
@@ -74,10 +75,12 @@ class UsuarioServicio(
         val usuario: UsuarioEntidad? = repositorio.findByUuid(uuid)
         requireNotNull(usuario) { "El usuario no existe" }
         if (request.nombre != null) usuario.nombre = request.nombre
-        if (request.correo != null) usuario.correo = request.correo
+        if (request.correo != null && !repositorio.existsByCorreo(request.correo)) usuario.correo =
+            request.correo.trim().lowercase()
         if (request.apellido1 != null) usuario.apellido1 = request.apellido1
         if (request.apellido2 != null) usuario.apellido2 = request.apellido2
         if (request.fechaNacimiento != null) usuario.fechaNacimiento = request.fechaNacimiento
+        if (request.altura != null) usuario.altura = request.altura
         if (request.peso != null) usuario.peso = request.peso
         if (request.sexo != null) usuario.sexo = request.sexo
         if (request.objetivo != null) usuario.objetivo = request.objetivo

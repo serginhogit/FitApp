@@ -3,7 +3,6 @@ package prade.fitapp.usuarios
 import jakarta.persistence.*
 import org.hibernate.annotations.UuidGenerator
 import prade.fitapp.common.config.DBSchemas
-import java.sql.Timestamp
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.*
@@ -53,33 +52,33 @@ class UsuarioEntidad(
     /**
      * Valor de altura del usuario.
      */
-    @Column(nullable = false) var altura: Short,
+    @Column(nullable = false) var altura: Int,
     /**
      * Valor de peso del usuario.
      */
-    @Column(nullable = false) var peso: Short,
+    @Column(nullable = false) var peso: Int,
     /**
      * Valor enumerado de sexo de usuario.
      *
      * @see SexoUsuarios
      */
-    @Enumerated(EnumType.ORDINAL) @Column(nullable = false) var sexo: SexoUsuarios,
+    @Enumerated(EnumType.STRING) @Column(nullable = false) var sexo: SexoUsuarios,
     /**
      * Valor enumerado de objetivo del usuario.
      *
      * @see ObjetivoUsuarios
      */
-    @Enumerated(EnumType.ORDINAL) @Column(nullable = false) var objetivo: ObjetivoUsuarios,
+    @Enumerated(EnumType.STRING) @Column(nullable = false) var objetivo: ObjetivoUsuarios,
     /**
      * Valor enumerado del rol del usuario.
      *
      * @see RolesUsuarios
      */
-    @Enumerated(EnumType.ORDINAL) @Column(nullable = false) var rol: RolesUsuarios,
+    @Enumerated(EnumType.STRING) @Column(nullable = false) var rol: RolesUsuarios,
     /**
      * Valor de fecha de baja del usuario. Puede ser nulo.
      */
-    @Column(name = "fecha_baja") var fechaBaja: Timestamp? = null
+    @Column(name = "fecha_baja") var fechaBaja: LocalDateTime? = null
 
 )
 

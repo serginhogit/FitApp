@@ -2,7 +2,7 @@ plugins {
     kotlin("jvm") version "2.4.21"
     kotlin("plugin.spring") version "2.4.21"
     kotlin("plugin.jpa") version "2.4.21"
-    id("org.springframework.boot") version "4.2.0"
+    id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
     kotlin("kapt") version "2.4.21"
 }
@@ -43,4 +43,10 @@ kotlin {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    doFirst {
+        val agentJar = classpath.find { it.name.contains("byte-buddy-agent") }
+        if (agentJar != null) {
+            jvmArgs("-javaagent:${agentJar.absolutePath}")
+        }
+    }
 }
